@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-blue: #00f3ff;
+  --color-neon-purple: #bc13fe;
+  --color-dark-bg: #0a0a0f;
+  --color-dark-surface: #151520;
+  --color-dark-surface-hover: #1f1f2e;
+}
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-white font-sans antialiased selection:bg-neon-purple selection:text-white;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-dark-surface/60 backdrop-blur-md border border-white/5;
+  }
+  .glass-card {
+    @apply bg-dark-surface/80 backdrop-blur-sm border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-all duration-300;
+  }
+  .glass-card:hover {
+    @apply border-white/20 shadow-[0_8px_40px_rgba(188,19,254,0.15)] -translate-y-1;
+  }
+  .text-glow {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  }
+  .neon-text-blue {
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(0, 243, 255, 0.3);
+  }
+  .neon-text-purple {
+    text-shadow: 0 0 10px rgba(188, 19, 254, 0.5), 0 0 20px rgba(188, 19, 254, 0.3);
+  }
+  .bg-gradient-premium {
+    @apply bg-gradient-to-r from-neon-purple to-neon-blue;
+  }
+  
+  .prose-neon h2 {
+    @apply text-white border-b border-white/10 pb-2 mt-8 mb-4;
+  }
+  .prose-neon p {
+    @apply text-gray-300 leading-relaxed mb-4;
+  }
+  .prose-neon ul {
+    @apply list-disc list-inside text-gray-300 mb-4 space-y-2;
+  }
+  .prose-neon a {
+    @apply text-neon-blue hover:text-neon-purple transition-colors;
+  }
+  .prose-neon strong {
+    @apply text-white font-bold;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0f; 
+}
+::-webkit-scrollbar-thumb {
+  background: #1f1f2e; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #bc13fe; 
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px -5px var(--color-neon-purple); }
+  50% { box-shadow: 0 0 30px 5px var(--color-neon-purple); }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 3s infinite;
+}
